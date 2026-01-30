@@ -26,15 +26,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = formatSEOTemplate(seo.pages.contact.titleTemplate, user)
   const description = formatSEOTemplate(seo.pages.contact.descriptionTemplate, user)
   const ogDescription = formatSEOTemplate(seo.pages.contact.openGraphDescriptionTemplate, user)
+  const canonicalUrl = `${seo.site.url}/${username}`
 
   return {
     title: `${title} | ${seo.site.name}`,
     description,
     keywords: [...seo.site.keywords, user.name, user.role, user.company],
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${title} | ${seo.site.name}`,
       description: ogDescription,
       type: "profile",
+      url: canonicalUrl,
+      images: [
+        {
+          url: user.avatarUrl,
+          width: 400,
+          height: 400,
+          alt: user.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary",
+      title: `${title} | ${seo.site.name}`,
+      description: ogDescription,
       images: [user.avatarUrl],
     },
   }

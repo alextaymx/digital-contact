@@ -4,7 +4,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { BorderBeam } from "@/components/ui/border-beam"
-import { Particles } from "@/components/ui/particles"
+import { DotPattern } from "@/components/ui/dot-pattern"
+import { cn } from "@/lib/utils"
 import { users, seo, getAllUsernames } from "@/data"
 import { ChevronRight } from "lucide-react"
 
@@ -12,15 +13,13 @@ export default function Home() {
   const usernames = getAllUsernames()
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      {/* Subtle particle background */}
-      <Particles
-        className="absolute inset-0 -z-10"
-        quantity={30}
-        staticity={50}
-        ease={50}
-        color="#1a1a1a"
-        size={0.3}
+    <div className="relative min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+      {/* Dot Pattern Background */}
+      <DotPattern
+        className={cn(
+          "[mask-image:radial-gradient(600px_circle_at_center,white,transparent)]",
+          "absolute inset-0 h-full w-full fill-neutral-400/40"
+        )}
       />
 
       <main className="relative z-10 flex flex-col items-center justify-start min-h-screen px-6 py-12">
@@ -30,7 +29,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="relative w-32 h-32">
                 <Image
-                  src="/GYLDAN-LOGO.png"
+                  src="/assets/GYLDAN-LOGO.png"
                   alt={seo.site.name}
                   fill
                   className="object-contain"

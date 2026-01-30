@@ -2,9 +2,10 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { cn } from "@/lib/utils"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { BorderBeam } from "@/components/ui/border-beam"
-import { Particles } from "@/components/ui/particles"
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern"
 import { AnimatedGradientText } from "@/components/ui/animated-gradient-text"
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text"
 import { User, seo } from "@/data"
@@ -22,18 +23,49 @@ interface UserProfileProps {
   username: string
 }
 
+// JSON-LD Structured Data for Person
+function PersonSchema({ user, username }: { user: User; username: string }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: user.name,
+    jobTitle: user.role,
+    worksFor: {
+      "@type": "Organization",
+      name: user.company,
+    },
+    email: user.contact.email,
+    telephone: user.contact.phone,
+    url: `${seo.site.url}/${username}`,
+    image: user.avatarUrl,
+    description: user.bio,
+    sameAs: user.social.map((s) => s.href),
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  )
+}
+
 export function UserProfile({ user, username }: UserProfileProps) {
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      {/* Subtle particle background */}
-      <Particles
-        className="absolute inset-0 -z-10"
-        quantity={30}
-        staticity={50}
-        ease={50}
-        color="#1a1a1a"
-        size={0.3}
-      />
+    <>
+      <PersonSchema user={user} username={username} />
+      <div className="relative min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+        {/* Animated Grid Pattern Background */}
+        <AnimatedGridPattern
+          numSquares={30}
+          maxOpacity={0.1}
+          duration={3}
+          repeatDelay={1}
+          className={cn(
+            "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]",
+            "absolute inset-0 h-full w-full skew-y-12"
+          )}
+        />
 
       <main className="relative z-10 flex flex-col items-center justify-start min-h-screen px-6 py-8">
         <div className="w-full max-w-md space-y-6">
@@ -89,13 +121,23 @@ export function UserProfile({ user, username }: UserProfileProps) {
                 href={`mailto:${user.contact.email}`}
                 className="group block"
               >
-                <div className="rounded-lg border border-black/5 bg-neutral-100 text-base transition-all ease-in hover:cursor-pointer hover:bg-neutral-200">
-                  <AnimatedShinyText className="inline-flex items-center justify-center w-full px-4 py-3 transition ease-out hover:text-neutral-600 hover:duration-300">
-                    <Mail className="mr-2 w-4 h-4" />
-                    <span className="font-medium">Email</span>
-                    <span className="mx-2 text-neutral-400">·</span>
-                    <span className="truncate">{user.contact.email}</span>
-                  </AnimatedShinyText>
+                <div className="relative flex items-center justify-center rounded-lg px-4 py-3 bg-white transition-all duration-300 hover:bg-neutral-50">
+                  <span
+                    className={cn(
+                      "animate-gradient absolute inset-0 block h-full w-full rounded-[inherit] bg-gradient-to-r from-neutral-300/60 via-neutral-500/60 to-neutral-300/60 bg-[length:300%_100%] p-[1px]"
+                    )}
+                    style={{
+                      WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      WebkitMaskComposite: "destination-out",
+                      mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      maskComposite: "subtract",
+                    }}
+                  />
+                  <Mail className="mr-2 w-4 h-4 text-neutral-600" />
+                  <hr className="mx-2 h-4 w-px shrink-0 bg-neutral-300" />
+                  <AnimatedGradientText className="text-sm font-medium" colorFrom="#404040" colorTo="#737373">
+                    {user.contact.email}
+                  </AnimatedGradientText>
                 </div>
               </a>
             </BlurFade>
@@ -105,13 +147,23 @@ export function UserProfile({ user, username }: UserProfileProps) {
                 href={`tel:${user.contact.phone}`}
                 className="group block"
               >
-                <div className="rounded-lg border border-black/5 bg-neutral-100 text-base transition-all ease-in hover:cursor-pointer hover:bg-neutral-200">
-                  <AnimatedShinyText className="inline-flex items-center justify-center w-full px-4 py-3 transition ease-out hover:text-neutral-600 hover:duration-300">
-                    <Phone className="mr-2 w-4 h-4" />
-                    <span className="font-medium">Call</span>
-                    <span className="mx-2 text-neutral-400">·</span>
-                    <span className="truncate">{user.contact.phone}</span>
-                  </AnimatedShinyText>
+                <div className="relative flex items-center justify-center rounded-lg px-4 py-3 bg-white transition-all duration-300 hover:bg-neutral-50">
+                  <span
+                    className={cn(
+                      "animate-gradient absolute inset-0 block h-full w-full rounded-[inherit] bg-gradient-to-r from-neutral-300/60 via-neutral-500/60 to-neutral-300/60 bg-[length:300%_100%] p-[1px]"
+                    )}
+                    style={{
+                      WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      WebkitMaskComposite: "destination-out",
+                      mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      maskComposite: "subtract",
+                    }}
+                  />
+                  <Phone className="mr-2 w-4 h-4 text-neutral-600" />
+                  <hr className="mx-2 h-4 w-px shrink-0 bg-neutral-300" />
+                  <AnimatedGradientText className="text-sm font-medium" colorFrom="#404040" colorTo="#737373">
+                    {user.contact.phone}
+                  </AnimatedGradientText>
                 </div>
               </a>
             </BlurFade>
@@ -123,14 +175,24 @@ export function UserProfile({ user, username }: UserProfileProps) {
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="rounded-lg border border-black/5 bg-neutral-100 text-base transition-all ease-in hover:cursor-pointer hover:bg-neutral-200">
-                  <AnimatedShinyText className="inline-flex items-center justify-center w-full px-4 py-3 transition ease-out hover:text-neutral-600 hover:duration-300">
-                    <Globe className="mr-2 w-4 h-4" />
-                    <span className="font-medium">Website</span>
-                    <span className="mx-2 text-neutral-400">·</span>
-                    <span className="truncate">{user.contact.website.replace(/^https?:\/\//, '')}</span>
-                    <ExternalLink className="ml-2 w-3 h-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
-                  </AnimatedShinyText>
+                <div className="relative flex items-center justify-center rounded-lg px-4 py-3 bg-white transition-all duration-300 hover:bg-neutral-50">
+                  <span
+                    className={cn(
+                      "animate-gradient absolute inset-0 block h-full w-full rounded-[inherit] bg-gradient-to-r from-neutral-300/60 via-neutral-500/60 to-neutral-300/60 bg-[length:300%_100%] p-[1px]"
+                    )}
+                    style={{
+                      WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      WebkitMaskComposite: "destination-out",
+                      mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      maskComposite: "subtract",
+                    }}
+                  />
+                  <Globe className="mr-2 w-4 h-4 text-neutral-600" />
+                  <hr className="mx-2 h-4 w-px shrink-0 bg-neutral-300" />
+                  <AnimatedGradientText className="text-sm font-medium" colorFrom="#404040" colorTo="#737373">
+                    {user.contact.website.replace(/^https?:\/\//, '')}
+                  </AnimatedGradientText>
+                  <ExternalLink className="ml-2 w-3 h-3 text-neutral-500 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
                 </div>
               </a>
             </BlurFade>
@@ -188,7 +250,7 @@ export function UserProfile({ user, username }: UserProfileProps) {
             <div className="flex justify-center pt-4">
               <Link href="/">
                 <Image
-                  src="/GYLDAN-LOGO.png"
+                  src="/assets/GYLDAN-LOGO.png"
                   alt={seo.site.name}
                   width={80}
                   height={80}
@@ -207,5 +269,6 @@ export function UserProfile({ user, username }: UserProfileProps) {
         </div>
       </main>
     </div>
+    </>
   )
 }
