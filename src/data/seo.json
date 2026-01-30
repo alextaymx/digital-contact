@@ -1,0 +1,37 @@
+{
+  "site": {
+    "name": "GYLDAN",
+    "tagline": "The Integrated Consulting Group",
+    "url": "https://gyldan.my",
+    "description": "GYLDAN - The Integrated Consulting Group. Execution-led services across property, hospitality, digital systems, branding and financial advisory.",
+    "keywords": [
+      "GYLDAN",
+      "consulting",
+      "integrated consulting group",
+      "property advisory",
+      "commercial leasing",
+      "GYLDAN Properties",
+      "business card",
+      "vCard",
+      "Malaysia"
+    ],
+    "author": "GYLDAN Holdings Sdn. Bhd.",
+    "openGraph": {
+      "title": "GYLDAN | The Integrated Consulting Group",
+      "description": "Execution-led services across property, hospitality, digital systems, branding and financial advisory. Connect with our team."
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Team Directory",
+      "heading": "GYLDAN Team",
+      "subheading": "The Integrated Consulting Group",
+      "description": "Browse the GYLDAN team directory. Access digital business cards and contact information for our consulting professionals."
+    },
+    "contact": {
+      "titleTemplate": "{name} - {role}",
+      "descriptionTemplate": "Contact {name}, {role} at {company}. {bio}",
+      "openGraphDescriptionTemplate": "Contact {name}, {role} at {company}. Access digital business card and contact information."
+    }
+  }
+}

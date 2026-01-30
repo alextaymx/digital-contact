@@ -1,0 +1,36 @@
+{
+  "adam": {
+    "name": "Adam Tan",
+    "role": "Group Executive Director",
+    "company": "Gyldan Holdings Sdn. Bhd.",
+    "bio": "Leading GYLDAN's integrated advisory services across property, hospitality, digital systems, branding and financial advisory.",
+    "avatarUrl": "https://static.myqrcode.mobi/user-media-prod/GYLDAN-MAIN-BLACK_fbc8d70b_c91jjl",
+    "vcfUrl": "/adam.vcf",
+    "contact": {
+      "email": "tanjx@gyldan.my",
+      "phone": "+60178726713",
+      "website": "https://gyldan.my/"
+    },
+    "social": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/adamtan15/", "subtitle": "Connect" },
+      { "label": "gyldan.my", "href": "https://gyldan.my/", "subtitle": "The Integrated Consulting Group" }
+    ]
+  },
+  "ryan": {
+    "name": "Ryan Ng",
+    "role": "Leasing Manager",
+    "company": "Gyldan Properties",
+    "bio": "Commercial property advisory — supporting asset owners and occupiers through positioning, tenant matching, and transaction support.",
+    "avatarUrl": "https://static.myqrcode.mobi/user-media-prod/GYLDAN-MAIN-BLACK_fbc8d70b_c91jjl",
+    "vcfUrl": "/ryan.vcf",
+    "contact": {
+      "email": "ryan.ng@gyldan.my",
+      "phone": "+601120939415",
+      "website": "https://gyldan.my/"
+    },
+    "social": [
+      { "label": "GYLDAN Properties", "href": "https://www.linkedin.com/showcase/gyldan-properties", "subtitle": "Commercial Property Advisory" },
+      { "label": "gyldan.my", "href": "https://gyldan.my/", "subtitle": "The Integrated Consulting Group" }
+    ]
+  }
+}
